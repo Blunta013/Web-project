@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forecasts</title>
+    <style>
+        header{
+            background-color: rgba(255, 255, 255, 0.75);
+        }
+        header ul {
+            list-style: none;
+            margin: 0;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        header ul li {
+            font-size: medium;
+        }
+        header ul li a {
+            text-decoration: none;
+            color: black;
+        }
+        body {
+            background: url('3.jpg') no-repeat center center/cover;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .weather {
+            background-color: rgba(173, 216, 230, 0.75);
+            padding: 18px 10px;
+            text-align: center;
+            color: white;
+        }
+        .weather h1 {
+            font-size: larger;
+            font-weight: bolder;
+            margin: 0 0 8px 0;
+        }
+
+        section {
+            width: 100%;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 0;
+        }
+        .weather-app {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 25px;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+            width: 400px;
+            color:#fff;
+            padding: 20px;
+        }
+        .weather-app h2 {
+            color: #0ff;
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .search-box input {
+            width: 70%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px 0 0 10px;
+            outline: none;
+            font-size: 16px;
+        }
+        .search-box button {
+            padding: 10px 15px;
+            border: none;
+            background: #0ff;
+            color: #111;
+            border-radius: 0 10px 10px 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .search-box button:hover {
+            background: #00cccc;
+            box-shadow: 0 0 15px #0ff;
+        }
+        .weather-icon {
+            width: 100px;
+            margin: 15px 0;
+            filter: drop-shadow(0 0 10px #0ff);
+        }
+        .desc {
+            font-size: 20px;
+            color: #ccc;
+            margin-bottom: 10px;
+            text-transform: capitalize;
+        }
+        .details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+        .details div {
+            text-align: center;
+            flex: 1;
+        }
+        .details div span {
+            display: block;
+            margin-top: 5px;
+            color: #0ff;
+        }
+        footer {
+            background-color: #01182e;
+            color: #fff;
+            padding: 20px 0 30px 0;
+        }
+        .main {
+            display: flex;
+            align-items: flex-start;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            gap: 30px;
+        }
+        .main .a p { color: #cfd8dc; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav style="background-color: white;">
+            <ul>
+                <li><img src="leaf.png" alt="LF" style="width: 26px; height: 26px;"><strong>Farmwise</strong></li>
+                <li><a href="aloi.html">Home</a></li>
+                <li><a href="recommendation.html">Crop recommendation</a></li>
+                <li><a href="weather.html">Weather forecast</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="weather">
+        <h1>Weather Forecast</h1>
+        <p>Get accurate weather predictions and agricultural alerts to plan your <br>
+        farming activities with confidence.</p>
+    </div>
+
+    <section>
+       <div class="weather-app">
+            <h2>Get weather forecasts</h2>
+            <div class="search-box">
+                <input type="text" id="city" placeholder="Enter your location">
+                <button onclick="getWeather()">Search</button>
+            </div>
+            <div id="weather-info">
+                <img id="icon" class="weather-icon" src="" alt="" style="display: none;">
+                <div class="temp" id="temp"></div>
+                <div class="desc" id="desc"></div>
+                <div class="details">
+                    <div>Humidity<span id="humidity">--%</span></div>
+                    <div>Wind<span id="wind">-- Km/h</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <script src="weather.js"></script>
+
+    <footer>
+        <div class="main">
+            <div class="a">
+                <img src="leaf2.png" alt="LF" style="width: 26px; height: 26px;"><i style="font-size: large; color: white;">Farmwise</i>
+                <br>
+                <p>
+                    Empowering farmers with intelligent crop <br>
+                    recommendations, accurate weather forecasts, and a <br>
+                    thriving community platform to share knowledge and <br>
+                    grow together.
+                </p>
+            </div>
+            <div class="b">
+                <h3 style="color:#fff;">Support</h3>
+                <ul>
+                    <li>Help Center</li>
+                    <li>Contact Us</li>
+                    <li>Privacy Policy</li>
+                    <li>Terms of Service</li>
+                </ul>
+            </div>
+        </div>
+       <p style="text-align:center; margin: 10px 0 0 0;">2025 Farmwise. All rights reserved</p>
+    </footer>
+</body>
+</html>
